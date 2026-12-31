@@ -9,7 +9,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-            - run: rm -rf EvBekcisi && unzip -q EvBekcisi-github.zip
+      - run: rm -rf EvBekcisi && unzip -q EvBekcisi-github.zip
       - run: cd EvBekcisi && bash gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
