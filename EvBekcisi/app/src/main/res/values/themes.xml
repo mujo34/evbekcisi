@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.EvBekcisi" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+
+    <style name="TxtHeader">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TxtLabel">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/textDim</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TxtValue">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TxtBody">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/textDim</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="BtnGhost">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:background">@drawable/bg_btn_ghost</item>
+    </style>
+
+    <style name="BtnPrimary" parent="BtnGhost">
+        <item name="android:textColor">#FF1A1200</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:background">@drawable/bg_btn_primary</item>
+    </style>
+
+    <style name="TxtInput">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textColorHint">@color/textDim</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:background">@drawable/bg_panel</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+</resources>

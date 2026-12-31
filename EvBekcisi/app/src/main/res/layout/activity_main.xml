@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <View
+        android:id="@+id/previewCover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black" />
+
+    <!-- ================= ANA EKRAN ================= -->
+    <ScrollView android:id="@+id/homePanel" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FF0F1524" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="20dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<TextView android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:gravity="center" android:background="@drawable/bg_frame" android:id="@+id/titleText" android:text="GÖKÇE AİLESİ" android:textSize="20sp" android:textStyle="bold" android:textColor="#6FD6A4" android:maxLines="1"/>
+<TextView android:id="@+id/darkButton" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:gravity="center" android:textSize="24sp" android:textColor="#F4F6FB" android:background="@drawable/bg_frame" android:text="☾" android:contentDescription="Ekranı karart"/>
+<TextView android:id="@+id/openSettingsButton" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:gravity="center" android:textSize="24sp" android:textColor="#F4F6FB" android:background="@drawable/bg_frame" android:text="⚙" android:contentDescription="Ayarlar"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp" android:padding="16dp" android:background="@drawable/bg_frame">
+<TextView android:id="@+id/clockText" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="48sp" android:textColor="#F4F6FB" android:textStyle="bold"/>
+<TextView android:id="@+id/dateText" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="21sp" android:textColor="#F4F6FB" />
+
+<View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#2A3650"/>
+<TextView android:id="@+id/weatherText" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="30sp" android:textColor="#F4F6FB" android:text="… °C"/>
+<TextView android:id="@+id/conditionText" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="18sp" android:textColor="#A8D4FF" android:text="Hava durumu alınıyor"/>
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="14sp" android:textColor="#A9B4CC" android:id="@+id/cityText" android:text="Sancaktepe"/>
+</LinearLayout>
+<ImageView android:id="@+id/slideView" android:layout_width="match_parent" android:layout_height="190dp" android:layout_marginTop="14dp" android:background="@drawable/bg_frame" android:padding="3dp" android:scaleType="centerCrop" android:contentDescription="Slayt"/>
+<TextView android:id="@+id/homeStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="14sp" android:textColor="#6FD6A4" android:layout_marginVertical="14dp"/>
+
+<TextView android:id="@+id/activateButton" android:layout_width="180dp" android:layout_height="180dp" android:gravity="center" android:background="@drawable/bg_round" android:text="🔒&#10;Alarmı kur" android:textSize="20sp" android:textColor="#F4F6FB"/>
+<TextView android:id="@+id/historyButton" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Geçmiş"/>
+<TextView android:id="@+id/homeCameraValue" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+<TextView android:id="@+id/homeSensValue" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+<TextView android:id="@+id/homeTelegramValue" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+<TextView android:id="@+id/homeExitValue" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+</LinearLayout></ScrollView>
+
+
+
+    <!-- ================= AYARLAR ================= -->
+    <ScrollView
+        android:id="@+id/settingsPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/backButton"
+                    style="@style/TxtHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="‹ Geri" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    style="@style/TxtHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ayarlar" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/panelStroke" />
+
+            <TextView
+                style="@style/TxtLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Sistem" />
+
+            <TextView
+                android:id="@+id/statusText"
+                style="@style/TxtBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Kamera durumu" />
+
+            <TextView
+                style="@style/TxtLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Kamera" />
+
+            <RadioGroup
+                android:id="@+id/radioCamera"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioBack"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/accent"
+                    android:fontFamily="monospace"
+                    android:text="Arka"
+                    android:textColor="@color/text"
+                    android:textSize="13sp" />
+
+                <RadioButton
+                    android:id="@+id/radioFront"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/accent"
+                    android:fontFamily="monospace"
+                    android:text="Ön"
+                    android:textColor="@color/text"
+                    android:textSize="13sp" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/TxtLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Süreler ve hassasiyet" />
+
+            <TextView
+                android:id="@+id/exitDelayLabel"
+                style="@style/TxtValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Çıkış gecikmesi: 30 sn" />
+
+            <SeekBar
+                android:id="@+id/exitDelaySeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="23" />
+
+            <TextView
+                android:id="@+id/entryDelayLabel"
+                style="@style/TxtValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Şifre süresi: 15 sn" />
+
+            <SeekBar
+                android:id="@+id/entryDelaySeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="57" />
+
+            <TextView
+                android:id="@+id/sensLabel"
+                style="@style/TxtValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Hareket hassasiyeti: 55" />
+
+            <SeekBar
+                android:id="@+id/sensSeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100" />
+
+            <TextView
+                style="@style/TxtLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Şifre (4-8 rakam)" />
+
+            <LinearLayout android:id="@+id/extraBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+<EditText android:id="@+id/oldPinInput" style="@style/TxtInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="Eski şifre" android:importantForAutofill="no" android:inputType="numberPassword" android:maxLength="8"/>
+<EditText android:id="@+id/pinInput" style="@style/TxtInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="Yeni şifre" android:importantForAutofill="no" android:inputType="numberPassword" android:maxLength="8"/>
+<EditText android:id="@+id/pinRepeatInput" style="@style/TxtInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="Yeni şifre (tekrar)" android:importantForAutofill="no" android:inputType="numberPassword" android:maxLength="8"/>
+<TextView android:id="@+id/savePinButton" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Şifreyi değiştir"/>
+
+            <TextView
+                style="@style/TxtLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Telegram" />
+
+            <EditText
+                android:id="@+id/tokenInput"
+                style="@style/TxtInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="bot token"
+                android:importantForAutofill="no"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/chatInput"
+                style="@style/TxtInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="chat id"
+                android:importantForAutofill="no"
+                android:inputType="text" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/saveTelegramButton"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="KAYDET" />
+
+                <TextView
+                    android:id="@+id/testTelegramButton"
+                    style="@style/BtnGhost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="TEST" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TxtLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="GÖRÜNÜM" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/showPreviewSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:text="Kuruluyken kamera görüntüsü açık kalsın"
+                android:textColor="@color/text"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/TxtBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Cihazı şarjda ve uygulamayı açık bırakın. Kuruluyken ekran tamamen kararır; şifre girmek için ekrana dokunun."
+                android:textSize="11sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ================= KURULU / GECİKME ================= -->
+    <LinearLayout
+        android:id="@+id/armedPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/armedTitle"
+            style="@style/TxtHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="KURULU" />
+
+        <TextView
+            android:id="@+id/armedCountdown"
+            style="@style/TxtValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/cancelArmButton"
+            style="@style/BtnGhost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="[ İPTAL ]"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- ================= ŞİFRE PANELİ ================= -->
+    <LinearLayout
+        android:id="@+id/pinPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F2101828"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/pinTitle"
+            style="@style/TxtHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ŞİFRE" />
+
+        <TextView
+            android:id="@+id/pinDots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.3"
+            android:text=""
+            android:textColor="@color/accent2"
+            android:textSize="26sp" />
+
+        <GridLayout
+            android:id="@+id/pinGrid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:columnCount="3" />
+
+    </LinearLayout>
+
+<View android:id="@+id/blackView" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FF000000" android:clickable="true" android:elevation="20dp" android:visibility="gone"/>
+</FrameLayout>
